@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herramientas para promotoras de calidad</title>
+<style>
+:root{--anil:#22315B;--grana:#A62B3F;--paja:#D9B65D;--crema:#FBF6EA;--tinta:#262626;--linea:#D8D2C2}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 Calibri,"Segoe UI",sans-serif;color:var(--tinta);background:#fff}
+header{background:var(--anil);color:#fff;padding:28px 20px 22px}
+header>div,main{max-width:960px;margin:auto}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.2;margin:0}
+h1{font-size:30px}h2{font-size:24px;color:var(--anil);margin-bottom:6px}
+header p{margin:8px 0 0;color:#D5DAEA}
+.trama{height:14px;background:repeating-linear-gradient(90deg,var(--paja) 0 10px,var(--grana) 10px 20px,var(--paja) 20px 30px,var(--anil) 30px 40px)}
+nav{display:flex;flex-wrap:wrap;gap:8px;max-width:960px;margin:20px auto 0;padding:0 20px}
+button{font:inherit;cursor:pointer;border:1px solid var(--anil);background:#fff;color:var(--anil);padding:10px 16px;border-radius:4px;min-height:44px}
+button[aria-selected=true],button.p{background:var(--anil);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--paja);outline-offset:2px}
+main{padding:22px 20px 60px}section[hidden]{display:none}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+label{display:block;font-size:15px}
+input,select{font:inherit;width:100%;padding:9px;border:1px solid #8b8b8b;border-radius:4px;margin-top:3px;min-height:44px;background:#fff}
+.res{background:var(--crema);padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.res b{display:block;font:26px Georgia,serif;color:var(--grana)}
+.crit{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--linea);padding:10px 0}
+.crit select{width:140px;flex:none}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;color:var(--grana);border-top:3px solid var(--anil);border-bottom:1px solid var(--anil);padding:8px}
+td{border-bottom:1px solid var(--linea);padding:8px}
+.n{color:#5a5a5a;font-size:15px}
+</style>
+</head>
+<body>
+<header><div><h1>Herramientas para promotoras de calidad</h1><p>Artesanas de paja toquilla del Bajo Piura. Versión de muestra: los criterios se definirán con las promotoras durante el curso.</p></div></header>
+<div class="trama"></div>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="rev">Revisar una pieza</button>
+<button role="tab" aria-selected="false" data-t="cos">Costo y precio</button>
+<button role="tab" aria-selected="false" data-t="rep">Seguimiento de réplicas</button>
+</nav>
+<main>
+<section id="rev"><h2>Revisar una pieza</h2><p>Marque cada criterio. Un solo «No cumple» en un punto crítico (★) rechaza la pieza.</p>
+<label style="max-width:300px">Producto<select id="prod"></select></label><div id="crit"></div>
+<div class="res" aria-live="polite"><div>Resultado<b id="rr">Pendiente</b></div><div>Criterios revisados<b id="rn">0</b></div></div>
+<button id="rl">Revisar otra pieza</button></section>
+
+<section id="cos" hidden><h2>Costo y precio</h2><p>Escriba los datos de una pieza. El tiempo de tejido también es un costo.</p>
+<div class="g" id="cc"></div>
+<div class="res" aria-live="polite"><div>Costo de la pieza<b id="c1"></b></div><div>Precio mínimo sugerido<b id="c2"></b></div><div>Ganancia por pieza<b id="c3"></b></div></div>
+<p class="n">Precio = costo ÷ (1 − ganancia ÷ 100). No incluye impuestos ni comisiones de venta.</p></section>
+
+<section id="rep" hidden><h2>Seguimiento de réplicas</h2><p>Los datos se guardan solo en este equipo. Descargue el archivo para compartirlo con CIPCA.</p>
+<div class="res"><div>Promotoras con réplica<b id="m1"></b></div><div>Artesanas alcanzadas<b id="m2"></b></div></div>
+<form id="fr"><div class="g">
+<label>Asociación<select name="asociacion"><option>Virgen del Perpetuo Socorro</option><option>Virgen de la Puerta</option><option>Virgen del Pilar</option><option>Jesús es Amor</option><option>A. H. 13 de Abril</option></select></label>
+<label>Promotora<input name="promotora" required></label><label>Fecha<input type="date" name="fecha" required></label>
+<label>Tema<input name="tema" required></label><label>Artesanas asistentes<input type="number" min="1" name="asistentes" required></label>
+<label>Piezas revisadas<input type="number" min="0" name="revisadas" value="0"></label><label>Piezas aprobadas<input type="number" min="0" name="aprobadas" value="0"></label>
+<label>Acuerdo<input name="acuerdo"></label></div><p id="er" role="alert" style="color:var(--grana)"></p><button class="p">Guardar réplica</button> <button type="button" id="dl">Descargar para Excel</button></form>
+<div class="tw" style="margin-top:20px"><table><thead><tr><th>Asociación</th><th>Promotora</th><th>Fecha</th><th>Tema</th><th>Asist.</th><th>Aprob.</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="n">Las artesanas alcanzadas suman las asistencias registradas; si una persona asiste a dos réplicas, se cuenta dos veces.</p></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),S=n=>'S/ '+n.toFixed(2);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>document.querySelectorAll('nav button').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.t).hidden=x!==b}));
+const com=['★ Fibra sana, sin quiebres ni manchas','★ Color parejo; no mancha al frotar','★ Medidas dentro de la ficha técnica','Tensión del tejido uniforme','Sin pelusas ni hebras sueltas','Etiqueta y empaque correctos'];
+const PR={Sombrero:['★ Copa y ala simétricas','Remate invisible','Planchado sin marcas','Tafilete y forro bien fijados'],Cartera:['★ Asas firmes al peso de uso','★ Unión segura con cuero, madera o metal','Forro sin pliegues'],'Cesta o individual':['★ Base estable y sin deformación','Borde rematado','Piezas del juego del mismo tamaño']};
+Object.keys(PR).forEach(k=>$('prod').add(new Option(k)));
+function crit(){$('crit').innerHTML=[...PR[$('prod').value],...com].map((c,i)=>`<div class="crit"><label for="k${i}">${c}</label><select id="k${i}" data-c="${c[0]==='★'?1:0}"><option value="">Elegir</option><option value="s">Cumple</option><option value="o">Por corregir</option><option value="n">No cumple</option></select></div>`).join('');ev()}
+function ev(){const q=[...document.querySelectorAll('#crit select')],h=q.filter(x=>x.value);$('rn').textContent=h.length+' de '+q.length;
+$('rr').textContent=q.some(x=>x.dataset.c==='1'&&x.value==='n')?'Rechazada':h.length<q.length?'Pendiente':q.every(x=>x.value==='s')?'Aprobada':'Observada'}
+$('prod').onchange=crit;$('crit').onchange=ev;$('rl').onclick=crit;crit();
+const CC=[['f','Fibra (S/)',20],['t','Tinte (S/)',3],['a','Avíos: cuero, forro, etiqueta (S/)',6],['h','Horas de tejido',12],['v','Valor de la hora (S/)',5],['r','Remate y acabado (S/)',10],['e','Empaque (S/)',3],['g','Gastos comunes (%)',10],['m','Ganancia sobre el precio (%)',25]];
+$('cc').innerHTML=CC.map(c=>`<label>${c[1]}<input type="number" min="0" step="any" id="x${c[0]}" value="${c[2]}"></label>`).join('')+'<p class="n">Los valores iniciales son solo un ejemplo.</p>';
+function cos(){const v=k=>Math.max(0,+$('x'+k).value||0),c=(v('f')+v('t')+v('a')+v('h')*v('v')+v('r')+v('e'))*(1+v('g')/100),m=Math.min(v('m'),90),p=c/(1-m/100);$('c1').textContent=S(c);$('c2').textContent=S(p);$('c3').textContent=S(p-c)}
+$('cc').oninput=cos;cos();
+const K='replicas_toquilla';let R=[];try{R=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+function pin(){try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}
+$('m1').textContent=new Set(R.map(r=>r.asociacion+'|'+r.promotora.trim().toLowerCase())).size+' de 25';$('m2').textContent=R.reduce((s,r)=>s+ +r.asistentes,0)+' de 125';
+$('tb').replaceChildren(...R.map((r,i)=>{const tr=document.createElement('tr');[r.asociacion,r.promotora,r.fecha,r.tema,r.asistentes,+r.revisadas?Math.round(100*r.aprobadas/r.revisadas)+' %':'—'].forEach(x=>tr.insertCell().textContent=x);const b=document.createElement('button');b.textContent='Quitar';b.onclick=()=>{if(confirm('¿Quitar este registro?')){R.splice(i,1);pin()}};tr.insertCell().append(b);return tr}))}
+$('fr').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));if(+o.aprobadas>+o.revisadas){$('er').textContent='Las piezas aprobadas no pueden superar las revisadas.';return}$('er').textContent='';R.push(o);pin();e.target.reset()};
+$('dl').onclick=()=>{const h=['asociacion','promotora','fecha','tema','asistentes','revisadas','aprobadas','acuerdo'],q=x=>{x=String(x??'');if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[h,...R.map(r=>h.map(k=>r[k]))].map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='seguimiento_replicas.csv';a.click()};
+pin();
+</script>
+</body>
+</html>
